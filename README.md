@@ -44,10 +44,13 @@ nnoremap <C-u> :suspend<CR>
 
 Furthermore, depending on how you usually exit (n)vim, you will probably want to
 reconfigure it to only close all buffers and suspend (n)vim instead of quitting
-it.  I like doing this with `ZZ`, and keep the following in my `.vimrc`
+it. To do this with `ZZ`, keep the following in your config:
 
 ```vimscript
-nnoremap <S-z><S-z> :bufdo bw<CR>:sus<CR>
+" write all, close all (run `bufdo` in `execute` because it runs
+" everything after it for every buffer, i.e., multiple suspends without
+" the `execute` wrapper) and suspend
+nnoremap <S-z><S-z> <cmd>wa \| execute 'bufdo bw' \| suspend<cr>
 ```
 
 ## Installation
